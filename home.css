@@ -1,0 +1,149 @@
+/* The Duck?! home page: the Pond look from docs/DESIGN.md. No script, nothing loaded from other sites. */
+@font-face {
+  font-family: "Bricolage Grotesque Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bricolage Grotesque Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2) format("woff2-variations");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/fonts/figtree-400.ttf) format("truetype");
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(/fonts/figtree-600.ttf) format("truetype");
+}
+
+:root {
+  --bg: #0f3d2e;
+  --surface: #164a39;
+  --line: #245746;
+  --text: #f3efe4;
+  --muted: #a3bdb0;
+  --accent: #5cc79a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  font: 400 1.0625rem/1.55 Figtree, system-ui, sans-serif;
+}
+
+a { color: var(--text); text-underline-offset: 0.2em; }
+a:hover { color: var(--accent); }
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem 3rem;
+}
+
+.icon {
+  display: block;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 22.5%;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+h1, h2 {
+  font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(2.5rem, 8vw, 3.75rem);
+  line-height: 1.05;
+}
+
+.name {
+  margin: 2rem 0 0;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+}
+
+.lead {
+  margin: 0 0 2.5rem;
+  max-width: 34rem;
+  font-size: 1.25rem;
+  color: var(--text);
+}
+
+.points {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  padding: 1.1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+}
+
+.points h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+}
+
+.points p { margin: 0; color: var(--muted); }
+
+.soon {
+  display: inline-block;
+  margin: 0;
+  padding: 0.6rem 1.1rem;
+  border: 2px dashed var(--accent);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+footer a { color: var(--muted); }

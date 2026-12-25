@@ -1,0 +1,12 @@
+{
+  "client_id": "https://duck.birdsongapps.com/oauth/client-metadata.json",
+  "client_name": "The Duck?!",
+  "client_uri": "https://duck.birdsongapps.com/",
+  "redirect_uris": ["com.birdsongapps.duck:/oauth/callback"],
+  "scope": "atproto space:com.birdsongapps.duck.pair?manage=create&manage=update&manage=delete space:com.birdsongapps.duck.pair?authority=*&collection=com.birdsongapps.duck.answer&collection=com.birdsongapps.duck.quack rpc:*?aud=did:web:duck.birdsongapps.com%23duck_api",
+  "token_endpoint_auth_method": "none",
+  "response_types": ["code"],
+  "grant_types": ["authorization_code", "refresh_token"],
+  "application_type": "native",
+  "dpop_bound_access_tokens": true
+}
