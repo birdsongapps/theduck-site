@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · The Duck?!</title>
+<meta name="description" content="What The Duck?! does with your data: where your quacks and answers live, when your location is used, and what our push server keeps.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0F3D2E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/home.css">
+</head>
+<body>
+<main class="doc">
+  <p class="name"><a href="/">The Duck?!</a></p>
+  <h1>Privacy</h1>
+  <p class="lead">For The Duck?! on iPhone and Android, its push server at push.theduck.social and this website.</p>
+
+  <h2>Who is responsible</h2>
+  <p>Birdsong Apps GmbH<br>
+  Wilhelmine-Gemberg-Weg 12<br>
+  10179 Berlin, Germany<br>
+  Represented by Sebastian Vogelsang, Managing Director<br>
+  Email: <a href="mailto:hi@birdsongapps.com">hi@birdsongapps.com</a><br>
+  Phone: +49 152 33925947</p>
+  <p>We have not appointed a data protection officer; the law does not require one for a company of our size.</p>
+
+  <h2>The short version</h2>
+  <ul>
+    <li>Your phone measures where you are only when you tap Answer, and only that once. Nothing is shared in the background, and there is no live tracking.</li>
+    <li>Quacks and answers live in a private space in your own account on the open social web (ATProto), on the server that hosts your account or your friend's, not with us. Only you and that friend can open it.</li>
+    <li>Our push server tells your friend that you quacked or answered. It never sees a position or a note, and it keeps accounts and friendships only as scrambled codes.</li>
+    <li>Your app deletes your quacks and answers once they are a week old.</li>
+    <li>No advertising, no analytics, no tracking, no cookies.</li>
+  </ul>
+
+  <h2>Your account</h2>
+  <p>You sign in with an account on Bluesky or another ATProto app. You sign in at the server that hosts your account; we never see your password. After you sign in, the app keeps a sign-in key on your phone and uses it to read and write The Duck?!'s records in your account. To find your server, and to show names and pictures, the app looks up handles and public profiles at Eurosky's AppView (api.eurosky.network) and, for a friend's server, in the PLC directory (plc.directory).</p>
+  <p>Without an account, "Create a free account" opens Eurosky's sign-up page. You make the account there and Eurosky hosts it: what you enter goes to Eurosky, not to us, and Eurosky's terms and privacy policy apply. Afterwards you come back to The Duck?! signed in, as with any other account. The server that hosts your account, and its operator, are responsible for your account; to delete it, use that service.</p>
+
+  <h2>Quacks and answers</h2>
+  <p>When you first quack a friend, or ask to, the app makes a private space for the two of you on the server that hosts your account. Only the two of you can read it and write to it. Each of you writes your own records into it:</p>
+  <ul>
+    <li>a <strong>quack</strong>: who it's for, when, and a note of up to 100 characters if you write one;</li>
+    <li>an <strong>answer</strong>: one position, how far off it may be, when it was measured, the name of the place if the phone finds one, and a note if you write one.</li>
+  </ul>
+  <p>Your app deletes your own quacks and answers once they are 7 days old. If you remove a friend, your app deletes your own records in your space together, and the whole space if it's on your server. If you block someone, your space together goes the same way, and they aren't told.</p>
+  <p>The friend you answer can see your answer, and can keep what they saw, for example in a screenshot. So answer only people you trust with where you are.</p>
+
+  <h2>Your location</h2>
+  <p>The app asks for your location the first time you answer, and uses it only while it is open. When you tap Answer, it measures where you are once and writes that into your space with your friend. You choose how exactly: the spot itself, or only the street (100 m), the neighbourhood (1 km) or the city (10 km) you're in. For a rough answer, the app sends the middle of a fixed square of that size, so answering again and again doesn't give away more.</p>
+  <p>To name the place ("Kottbusser Tor", "Kreuzberg"), the app asks your phone's own map service, which sends the position to Apple on an iPhone, or to Google on Android. The answer then holds the name that fits how exactly you answered.</p>
+  <p>When you look at a friend's answer and have already allowed location, the app works out how far away it is ("2.4 km from you") on your phone; that position goes nowhere.</p>
+
+  <h2>Notifications and our push server</h2>
+  <p>Spaces don't notify anyone, so our push server at push.theduck.social sends the notifications: "Anna quacked you", "Ben answered", a request to quack and its yes. When you allow notifications, your phone gets a push token from Apple or Google, and the app gives it to our server with your account's identifier (DID).</p>
+  <p>When you quack, answer or ask, the app tells our server only who did what to whom, with a short-lived token from your account's server that proves it's you. Our server never reads your space, and never sees a position or a note. It takes your name from your public profile at Eurosky's AppView, and asks the AppView who follows and who blocks whom when it needs that to apply your settings. The notification itself is delivered by Apple's push service or Google's Firebase Cloud Messaging, run by Apple Inc. and Google LLC in the USA; it contains the sender's name and what happened, never a position or a note.</p>
+  <p>Our server keeps, as codes made with a secret key that show no names or identifiers to anyone who reads the file:</p>
+  <ul>
+    <li>your phone's push token, the platform, and the account it belongs to, until you sign out or turn notifications off, or Apple or Google tell us it no longer works;</li>
+    <li>your two settings (who can quack you and who can ask), the list of people you let quack you, the people you blocked or muted, and the friends on your list, so it lets through only what you allow; the identifiers of the people on these lists are kept encrypted, because the app needs them back;</li>
+    <li>requests to quack and their answers, for 30 days, and the notifications waiting in your inbox, for 30 days;</li>
+    <li>who sent what when, for a day, to limit how many quacks and requests anyone can send.</li>
+  </ul>
+  <p>An account the app hasn't been used with for a year is forgotten, with everything above. Names are kept in memory for a day, and who follows or blocks whom for a minute; neither is written down.</p>
+  <p>The legal basis is Article 6(1)(b) GDPR: sending notifications is what the app does for you. The transfer to Apple and Google in the USA rests on the EU–US Data Privacy Framework, under which both companies are certified.</p>
+
+  <h2>Finding people and inviting them</h2>
+  <p>When you search for people, the app sends what you type to Eurosky's AppView, which answers with matching accounts. To invite someone who isn't on The Duck?! yet, you can send them a message in your Bluesky chat with them: the app sends it from your account, through your account's server, to Bluesky's chat service, run by Bluesky Social PBC in the USA, and asks you for that permission the first time. Or you send the invite any other way, through your phone's share sheet.</p>
+
+  <h2>Reporting someone</h2>
+  <p>On someone's page, "Report" opens your own email app with a message to us, which you can change before you send it. It holds the account's handle and identifier, their latest notes to you from the last 7 days (at most five), your handle, and the app's version and platform. Nothing is sent unless you send the email. We read every report, keep it while we deal with it and for six months after, and then delete it. The legal basis is Article 6(1)(f) GDPR, our interest in keeping The Duck?! safe, and Article 6(1)(c) where the EU Digital Services Act asks us to take notices about content.</p>
+
+  <h2>Maps</h2>
+  <p>Maps come from OpenFreeMap (tiles.openfreemap.org), a free map service based on OpenStreetMap. The app loads a map only when you ask to see one; your phone then loads its tiles from OpenFreeMap directly, which receives your IP address and which area you look at.</p>
+
+  <h2>On your phone</h2>
+  <p>The app keeps on your phone your sign-in key, your settings (such as whether maps load and how exactly you answered last time), and which spaces you share with friends. Signing out ends the sign-in at your account's server, makes the phone forget the key and stops its notifications; deleting the app deletes all of it.</p>
+
+  <h2>Hosting and server logs</h2>
+  <p>The push server runs on a server we rent from Contabo GmbH, Aschauer Straße 32a, 81549 Munich, Germany, in a data centre in Germany, under a data processing agreement as required by Article 28 GDPR. It keeps no log of requests; when something goes wrong, it notes the error, without IP addresses, and keeps only the latest of these notes. This website is served by GitHub Pages, run by GitHub, Inc. in the USA; GitHub receives your IP address when you open it.</p>
+
+  <h2>Test versions</h2>
+  <p>If you test a preview of The Duck?! through Apple's TestFlight or Google Play's testing programme, Apple or Google pass on to us what their terms allow: for example your name and email address if we invited you by email, your device and system version, crash reports and the feedback you send. We use this only to fix and improve The Duck?!.</p>
+
+  <h2>No advertising, no tracking</h2>
+  <p>The Duck?! shows no ads, uses no analytics or tracking services and sets no cookies. We don't sell or share your data with anyone for their own purposes.</p>
+
+  <h2>Your rights</h2>
+  <p>You have the right to obtain information about the personal data we hold about you (Article 15 GDPR), to have it corrected (Article 16), deleted (Article 17) or its processing restricted (Article 18), to receive it in a portable format (Article 20), and to object to processing based on our legitimate interest (Article 21). Where processing is based on your consent, you can withdraw it at any time with effect for the future (Article 7(3)).</p>
+  <p>To exercise these rights, write to <a href="mailto:hi@birdsongapps.com">hi@birdsongapps.com</a>. You also have the right to lodge a complaint with a supervisory authority. The one responsible for us is the Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin, <a href="mailto:mailbox@datenschutz-berlin.de">mailbox@datenschutz-berlin.de</a>.</p>
+
+  <h2>Changes</h2>
+  <p>We update this policy when The Duck?! changes. This version is dated 28 December 2026.</p>
+</main>
+<footer>
+  <a href="https://www.birdsongapps.com/">The Duck?! by Birdsong Apps GmbH</a>
+  <a href="https://www.birdsongapps.com/legal-notice/">Legal notice</a>
+  <a href="/privacy/">Privacy</a>
+  <a href="/child-safety/">Child safety</a>
+</footer>
+</body>
+</html>
