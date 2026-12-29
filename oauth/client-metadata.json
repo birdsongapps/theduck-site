@@ -3,7 +3,7 @@
   "client_name": "The Duck?!",
   "client_uri": "https://theduck.social/",
   "redirect_uris": ["social.theduck:/oauth/callback"],
-  "scope": "atproto space:social.theduck.pair?manage=create&manage=update&manage=delete space:social.theduck.pair?authority=*&collection=social.theduck.answer&collection=social.theduck.quack rpc:*?aud=did:web:theduck.social%23duck_api rpc:chat.bsky.convo.getConvoForMembers?aud=did:web:api.bsky.chat%23bsky_chat rpc:chat.bsky.convo.sendMessage?aud=did:web:api.bsky.chat%23bsky_chat",
+  "scope": "atproto space:social.theduck.pair?manage=create&manage=update&manage=delete space:social.theduck.pair?authority=*&collection=social.theduck.answer&collection=social.theduck.device&collection=social.theduck.quack&collection=social.theduck.sealedAnswer rpc:*?aud=did:web:theduck.social%23duck_api space:social.theduck.pair?authority=*&collection=social.theduck.answer&collection=social.theduck.quack rpc:chat.bsky.convo.getConvoForMembers?aud=did:web:api.bsky.chat%23bsky_chat rpc:chat.bsky.convo.sendMessage?aud=did:web:api.bsky.chat%23bsky_chat",
   "token_endpoint_auth_method": "none",
   "response_types": ["code"],
   "grant_types": ["authorization_code", "refresh_token"],

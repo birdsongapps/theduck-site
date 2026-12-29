@@ -32,7 +32,7 @@
     <li>Your phone measures where you are only when you tap Answer, and only that once. Nothing is shared in the background, and there is no live tracking.</li>
     <li>Quacks and answers live in a private space in your own account on the open social web (ATProto), on the server that hosts your account or your friend's, not with us. Only you and that friend can open it.</li>
     <li>Our push server tells your friend that you quacked or answered. It never sees a position or a note, and it keeps accounts and friendships only as scrambled codes.</li>
-    <li>Your app deletes your quacks and answers once they are a week old.</li>
+    <li>Your app deletes your quacks and answers once they are 24 hours old.</li>
     <li>No advertising, no analytics, no tracking, no cookies.</li>
   </ul>
 
@@ -46,7 +46,7 @@
     <li>a <strong>quack</strong>: who it's for, when, and a note of up to 100 characters if you write one;</li>
     <li>an <strong>answer</strong>: one position, how far off it may be, when it was measured, the name of the place if the phone finds one, and a note if you write one.</li>
   </ul>
-  <p>Your app deletes your own quacks and answers once they are 7 days old. If you remove a friend, your app deletes your own records in your space together, and the whole space if it's on your server. If you block someone, your space together goes the same way, and they aren't told.</p>
+  <p>Your app deletes your own quacks and answers once they are 24 hours old, and an answer at once if the quack it answered is gone. If you remove a friend, your app deletes your own records in your space together, and the whole space if it's on your server. If you block someone, your space together goes the same way, and they aren't told.</p>
   <p>The friend you answer can see your answer, and can keep what they saw, for example in a screenshot. So answer only people you trust with where you are.</p>
 
   <h2>Your location</h2>
@@ -55,14 +55,15 @@
   <p>When you look at a friend's answer and have already allowed location, the app works out how far away it is ("2.4 km from you") on your phone; that position goes nowhere.</p>
 
   <h2>Notifications and our push server</h2>
-  <p>Spaces don't notify anyone, so our push server at push.theduck.social sends the notifications: "Anna quacked you", "Ben answered", a request to quack and its yes. When you allow notifications, your phone gets a push token from Apple or Google, and the app gives it to our server with your account's identifier (DID).</p>
-  <p>When you quack, answer or ask, the app tells our server only who did what to whom, with a short-lived token from your account's server that proves it's you. Our server never reads your space, and never sees a position or a note. It takes your name from your public profile at Eurosky's AppView, and asks the AppView who follows and who blocks whom when it needs that to apply your settings. The notification itself is delivered by Apple's push service or Google's Firebase Cloud Messaging, run by Apple Inc. and Google LLC in the USA; it contains the sender's name and what happened, never a position or a note.</p>
+  <p>Spaces don't notify anyone, so our push server at push.theduck.social sends the notifications: "Anna quacked you", "Ben answered", a request to quack and its yes, and "Anna is on The Duck?! now". When you allow notifications, your phone gets a push token from Apple or Google, and the app gives it to our server with your account's identifier (DID).</p>
+  <p>When you quack, answer or ask, the app tells our server only who did what to whom, with a short-lived token from your account's server that proves it's you. Our server never reads your space, and never sees a position or a note. It takes your name from your public profile at Eurosky's AppView, and asks the AppView who follows and who blocks whom when it needs that to apply your settings. A quarter of an hour after you first use The Duck?!, it asks the AppView once who follows you, and tells those of them who use The Duck?! and could already find you there (your settings decide who can) that you're here; each of them can turn that off in Settings. The notification itself is delivered by Apple's push service or Google's Firebase Cloud Messaging, run by Apple Inc. and Google LLC in the USA; it contains the sender's name and what happened, never a position or a note.</p>
   <p>Our server keeps, as codes made with a secret key that show no names or identifiers to anyone who reads the file:</p>
   <ul>
     <li>your phone's push token, the platform, and the account it belongs to, until you sign out or turn notifications off, or Apple or Google tell us it no longer works;</li>
-    <li>your two settings (who can quack you and who can ask), the list of people you let quack you, the people you blocked or muted, and the friends on your list, so it lets through only what you allow; the identifiers of the people on these lists are kept encrypted, because the app needs them back;</li>
+    <li>your settings (who can quack you, who can ask, and whether you hear when someone you follow joins), the list of people you let quack you, the people you blocked or muted, and the friends on your list, so it lets through only what you allow; the identifiers of the people on these lists are kept encrypted, because the app needs them back;</li>
     <li>requests to quack and their answers, for 30 days, and the notifications waiting in your inbox, for 30 days;</li>
     <li>who sent what when, for a day, to limit how many quacks and requests anyone can send;</li>
+    <li>when your account first used The Duck?!, so the people who follow you hear of it only once, and your identifier, encrypted, until they have;</li>
     <li>if we shut an account out after a report that it broke our <a href="/terms/">terms of use</a>, that it is shut out, until we let it back in. Everything else kept under that account goes at once.</li>
   </ul>
   <p>An account the app hasn't been used with for a year is forgotten, with everything above. Names are kept in memory for a day, and who follows or blocks whom for a minute; neither is written down.</p>
@@ -72,13 +73,14 @@
   <p>When you search for people, the app sends what you type to Eurosky's AppView, which answers with matching accounts. To invite someone who isn't on The Duck?! yet, you can send them a message in your Bluesky chat with them: the app sends it from your account, through your account's server, to Bluesky's chat service, run by Bluesky Social PBC in the USA, and asks you for that permission the first time. Or you send the invite any other way, through your phone's share sheet.</p>
 
   <h2>Reporting someone</h2>
-  <p>On someone's page, "Report" opens your own email app with a message to us, which you can change before you send it. It holds the account's handle and identifier, their latest notes to you from the last 7 days (at most five), your handle, and the app's version and platform. Nothing is sent unless you send the email. We read every report, keep it while we deal with it and for six months after, and then delete it. If it shows that someone broke our <a href="/terms/">terms of use</a>, we shut their account out of The Duck?! (see above). The legal basis is Article 6(1)(f) GDPR, our interest in keeping The Duck?! safe, and Article 6(1)(c) where the EU Digital Services Act asks us to take notices about content.</p>
+  <p>On someone's page, "Report" opens your own email app with a message to us, which you can change before you send it. It holds the account's handle and identifier, their latest notes to you from the last 24 hours (at most five), your handle, and the app's version and platform. Nothing is sent unless you send the email. We read every report, keep it while we deal with it and for six months after, and then delete it. If it shows that someone broke our <a href="/terms/">terms of use</a>, we shut their account out of The Duck?! (see above). The legal basis is Article 6(1)(f) GDPR, our interest in keeping The Duck?! safe, and Article 6(1)(c) where the EU Digital Services Act asks us to take notices about content.</p>
 
   <h2>Maps</h2>
   <p>Maps come from OpenFreeMap (tiles.openfreemap.org), a free map service based on OpenStreetMap. The app loads a map only when you ask to see one; your phone then loads its tiles from OpenFreeMap directly, which receives your IP address and which area you look at.</p>
 
   <h2>On your phone</h2>
   <p>The app keeps on your phone your sign-in key, your settings (such as whether maps load and how exactly you answered last time), and which spaces you share with friends. Signing out ends the sign-in at your account's server, makes the phone forget the key and stops its notifications; deleting the app deletes all of it.</p>
+  <p>On an iPhone, the app gives Siri on your phone the names of the friends on your list, so that "Quack Caroline" works; signing out takes them away again. What you say to Siri is handled by Apple, under Apple's own terms for Siri.</p>
 
   <h2>Hosting and server logs</h2>
   <p>The push server runs on a server we rent from Contabo GmbH, Aschauer Straße 32a, 81549 Munich, Germany, in a data centre in Germany, under a data processing agreement as required by Article 28 GDPR. It keeps no log of requests; when something goes wrong, it notes the error, without IP addresses, and keeps only the latest of these notes. This website is served by GitHub Pages, run by GitHub, Inc. in the USA; GitHub receives your IP address when you open it.</p>
