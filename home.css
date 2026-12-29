@@ -140,15 +140,6 @@ h1 {
   color: var(--muted);
 }
 
-.soon {
-  display: inline-block;
-  margin: 0;
-  padding: 0.6rem 1.1rem;
-  border: 2px dashed var(--accent);
-  border-radius: 999px;
-  font-weight: 600;
-}
-
 footer {
   display: flex;
   flex-wrap: wrap;
@@ -164,6 +155,49 @@ footer {
 
 footer a {
   color: var(--muted);
+}
+
+/* Apple's and Google's badges, as they made them (neither may be changed), the same height. */
+.get {
+  margin: 0 0 2.5rem;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+}
+
+.badges a {
+  display: block;
+  line-height: 0;
+  border-radius: 0.5rem;
+}
+
+.badges a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.badges img {
+  display: block;
+  width: auto;
+  height: 3rem;
+}
+
+/* Google's picture holds clear space of its own, 41 of its 250 pixels on every side: the margins
+   take it back, so its badge stands as tall as Apple's and the gap stays the same. */
+.badges .google {
+  height: calc(3rem * 250 / 168);
+  margin: calc(3rem * -41 / 168);
+}
+
+.note {
+  max-width: 34rem;
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
 }
 
 /* Text pages: privacy/ and child-safety/. */
