@@ -11,42 +11,113 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/home.css?v=64eaa0c8d3">
 </head>
-<body>
+<body class="home">
+<header class="top wrap">
+  <a class="wordmark" href="/">The Duck?!</a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="/privacy/">Privacy</a>
+  </nav>
+</header>
+
 <main>
-  <img class="icon" src="/favicon.svg" alt="The Duck?! app icon: a duck shouting through a megaphone" width="112" height="112">
-  <p class="name">The Duck?!</p>
-  <h1>Where the duck are you?</h1>
-  <p class="lead">Quack a friend to ask where they are. They answer with one tap, and only then does their phone say where they are.</p>
-
-  <div class="get">
-    <div class="badges">
-      <a href="https://testflight.apple.com/join/ebe239Fe"><img class="apple" src="/badges/app-store.svg" alt="Download on the App Store: the iPhone test version, through TestFlight" width="144" height="48"></a>
-      <a href="https://play.google.com/store/apps/details?id=com.birdsongapps.duck"><img class="google" src="/badges/google-play.png" alt="Get it on Google Play: the Android test version" width="185" height="71"></a>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <h1>Where the duck are you?!</h1>
+        <p class="lead">Quack a friend to ask where they are. They answer with one tap, and only then does their phone say where they are.</p>
+        <div class="badges">
+          <a href="https://testflight.apple.com/join/ebe239Fe"><img class="apple" src="/badges/app-store.svg" alt="Download on the App Store: the iPhone test version, through TestFlight" width="144" height="48"></a>
+          <a href="https://play.google.com/store/apps/details?id=com.birdsongapps.duck"><img class="google" src="/badges/google-play.png" alt="Get it on Google Play: the Android test version" width="185" height="71"></a>
+        </div>
+        <p class="note">Test versions for iPhone and Android. You'll need a friend who has The Duck?! too.</p>
+      </div>
+      <svg class="duck" viewBox="150 230 960 794" role="img" aria-label="The Duck?! duck, shouting through a megaphone">
+        <g fill="none" stroke="#F3EFE4" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" transform="translate(-125 0)">
+          <path d="M330 1024 C330 860 300 760 300 600 C300 420 400 300 520 300 C620 300 690 360 710 440"/>
+          <path d="M690 610 C640 670 600 740 610 860 C615 940 640 990 660 1024"/>
+          <path d="M710 440 L940 320 L940 720 L690 610"/>
+          <path d="M940 320 C985 400 985 640 940 720"/>
+        </g>
+        <circle cx="395" cy="430" r="26" fill="#F3EFE4"/>
+        <g fill="none" stroke="#5CC79A" stroke-width="36" stroke-linecap="round">
+          <path d="M910 440 C940 480 940 560 910 600"/>
+          <path d="M970 390 C1020 455 1020 585 970 650"/>
+          <path d="M1030 340 C1095 430 1095 610 1030 700"/>
+        </g>
+      </svg>
     </div>
-    <p class="note">Both are test versions for now. On iPhone it comes through Apple's free TestFlight app, and the link shows you how. You'll need a friend who has The Duck?! too.</p>
-  </div>
+  </section>
 
-  <ul class="points">
-    <li>
-      <h2>Only when asked</h2>
-      <p>Nothing is shared in the background. Your phone sends your spot only when you tap Answer, and loads a map only when you ask for one.</p>
-    </li>
-    <li>
-      <h2>Once, not live</h2>
-      <p>An answer is one spot at one moment, not a dot that follows you around. Your app deletes your quacks and answers after 24 hours.</p>
-    </li>
-    <li>
-      <h2>Just the two of you</h2>
-      <p>Quacks and answers sit in a private space on your own accounts that only you and that friend can open. We never see where anyone is.</p>
-    </li>
-    <li>
-      <h2>Your own account</h2>
-      <p>Sign in with your account on the open social web (the AT Protocol), or make a free one.</p>
-    </li>
-  </ul>
+  <section class="cream">
+    <div class="wrap pair">
+      <div>
+        <h2>One question. One answer.</h2>
+        <p class="sub">A quack asks once, and an answer is one spot at one moment, not a dot that follows anyone around.</p>
+      </div>
+      <figure class="chat">
+        <figcaption class="hidden">An example</figcaption>
+        <p class="bubble from"><span class="who">Caroline quacked you · 2 min ago</span><span class="said">“Coffee by the canal?”</span></p>
+        <p class="bubble to"><span class="who">You answered · exactly, ±5 m</span><span class="said">Kottbusser Tor, Kreuzberg</span></p>
+      </figure>
+    </div>
+  </section>
+
+  <section id="how" class="chapters" aria-label="How it works">
+    <div class="wrap">
+      <article class="chapter">
+        <div class="words">
+          <p class="number" aria-hidden="true">01</p>
+          <h2>Quack a friend</h2>
+          <p>Pick a friend and tap Quack. Their phone quacks, with the duck's own sound from 2015, and asks where they are. Add a note if you like: “Coffee by the canal?”</p>
+        </div>
+        <div class="phone"><img src="/screens/friends.jpg" alt="The friends list: Caroline's quack waits for an answer at the top, with a Quack button next to each friend" width="603" height="1311" loading="lazy" decoding="async"></div>
+      </article>
+      <article class="chapter flip">
+        <div class="words">
+          <p class="number" aria-hidden="true">02</p>
+          <h2>They answer, once</h2>
+          <p>When they tap Answer, their phone measures where they are, that once. They choose how exactly: the spot itself, or only the street, the neighbourhood or the city.</p>
+        </div>
+        <div class="phone"><img src="/screens/answer.jpg" alt="Answering Caroline: exact, street, neighbourhood or city, with the spot on a map" width="603" height="1311" loading="lazy" decoding="async"></div>
+      </article>
+      <article class="chapter">
+        <div class="words">
+          <p class="number" aria-hidden="true">03</p>
+          <h2>One spot, gone in 24 hours</h2>
+          <p>You see where they were, how far away and how long ago. It doesn't follow them around, and your app deletes it after 24 hours.</p>
+        </div>
+        <div class="phone"><img src="/screens/friend.jpg" alt="Ben's answer on a map: Paul-Lincke-Ufer, Kreuzberg, 870 metres away, 12 minutes ago" width="603" height="1311" loading="lazy" decoding="async"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="promises" aria-labelledby="promises">
+    <div class="wrap">
+      <h2 id="promises" class="hidden">What The Duck?! promises</h2>
+      <ol>
+        <li><h3>Only when asked</h3><p>Nothing is shared in the background. Your phone sends your spot only when you tap Answer, and loads a map only when you ask for one.</p></li>
+        <li><h3>Once, not live</h3><p>An answer is one spot at one moment. Your app deletes your quacks and answers after 24 hours.</p></li>
+        <li><h3>Just the two of you</h3><p>Quacks and answers sit in a private space on your own accounts that only you and that friend can open. We never see where anyone is.</p></li>
+        <li><h3>Your own account</h3><p>Sign in with your account on the open social web (the AT Protocol), or make a free one.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="get">
+    <div class="wrap get-in">
+      <h2>Quack someone.</h2>
+      <div class="badges">
+        <a href="https://testflight.apple.com/join/ebe239Fe"><img class="apple" src="/badges/app-store.svg" alt="Download on the App Store: the iPhone test version, through TestFlight" width="144" height="48"></a>
+        <a href="https://play.google.com/store/apps/details?id=com.birdsongapps.duck"><img class="google" src="/badges/google-play.png" alt="Get it on Google Play: the Android test version" width="185" height="71"></a>
+      </div>
+      <p class="note">Both are test versions for now. On iPhone it comes through Apple's free TestFlight app, and the link shows you how.</p>
+    </div>
+  </section>
 </main>
+
 <footer>
   <a href="https://www.birdsongapps.com/">The Duck?! by Birdsong Apps GmbH</a>
   <a href="https://www.birdsongapps.com/legal-notice/">Legal notice</a>

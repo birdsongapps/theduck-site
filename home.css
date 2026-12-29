@@ -1,4 +1,4 @@
-/* The Duck?! home page: the Pond look from docs/DESIGN.md. No script, nothing loaded from other sites. */
+/* The Duck?! site: the Pond look from docs/DESIGN.md. No script, nothing loaded from other sites. */
 @font-face {
   font-family: "Bricolage Grotesque Variable";
   font-style: normal;
@@ -39,6 +39,9 @@
   --text: #f3efe4;
   --muted: #a3bdb0;
   --accent: #5cc79a;
+  --deep: #0b3326;
+  --frame: #0a2c21;
+  --cream-muted: #3b5a4d;
   color-scheme: dark;
 }
 
@@ -78,16 +81,9 @@ main {
   padding: 4.5rem 1.5rem 3rem;
 }
 
-.icon {
-  display: block;
-  width: 7rem;
-  height: 7rem;
-  border-radius: 22.5%;
-  box-shadow: 0 0 0 1px var(--line);
-}
-
 h1,
-h2 {
+h2,
+h3 {
   font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -115,31 +111,6 @@ h1 {
   color: var(--text);
 }
 
-.points {
-  display: grid;
-  gap: 0.75rem;
-  margin: 0 0 2.5rem;
-  padding: 0;
-  list-style: none;
-}
-
-.points li {
-  padding: 1.1rem 1.25rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 1.25rem;
-}
-
-.points h2 {
-  margin: 0 0 0.25rem;
-  font-size: 1.2rem;
-}
-
-.points p {
-  margin: 0;
-  color: var(--muted);
-}
-
 footer {
   display: flex;
   flex-wrap: wrap;
@@ -157,12 +128,29 @@ footer a {
   color: var(--muted);
 }
 
-/* Apple's and Google's badges, as they made them (neither may be changed), the same height. */
-.get {
-  margin: 0 0 2.5rem;
+/* The home page: the duck, big, then one quack and its answer, the three steps with the app's
+   own screens, the promises, and where to get it (site/README.md). */
+.home main {
+  max-width: none;
+  padding: 0;
 }
 
+.home h1,
+.home h2,
+.home h3 {
+  text-wrap: balance;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 74rem;
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+}
+
+/* Apple's and Google's badges, as they made them (neither may be changed), the same height. */
 .badges {
+  --badge: 3.25rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -183,24 +171,376 @@ footer a {
 .badges img {
   display: block;
   width: auto;
-  height: 3rem;
+  height: var(--badge);
 }
 
 /* Google's picture holds clear space of its own, 41 of its 250 pixels on every side: the margins
    take it back, so its badge stands as tall as Apple's and the gap stays the same. */
 .badges .google {
-  height: calc(3rem * 250 / 168);
-  margin: calc(3rem * -41 / 168);
+  height: calc(var(--badge) * 250 / 168);
+  margin: calc(var(--badge) * -41 / 168);
 }
 
 .note {
   max-width: 34rem;
-  margin: 0.9rem 0 0;
+  margin: 1rem 0 0;
   color: var(--muted);
   font-size: 0.9375rem;
 }
 
-/* Text pages: privacy/ and child-safety/. */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.75rem;
+}
+
+.wordmark {
+  font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  font-weight: 750;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.top nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  font-weight: 600;
+}
+
+.top nav a {
+  text-decoration: none;
+}
+
+.hero {
+  border-bottom: 2px solid var(--line);
+}
+
+.hero-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.5rem 2.5rem;
+  padding-top: 2rem;
+}
+
+.hero-text {
+  flex: 1 1 24rem;
+  min-width: 0;
+  padding-bottom: 5.5rem;
+}
+
+.hero h1 {
+  margin: 0 0 1.75rem;
+  font-size: clamp(3.25rem, 9vw, 6.5rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+
+.hero .lead {
+  max-width: 31rem;
+  margin: 0 0 2.25rem;
+  font-size: 1.375rem;
+  line-height: 1.5;
+}
+
+/* The icon's duck, drawn large, rising from the line under the hero. */
+.duck {
+  display: block;
+  flex: 1 1 18rem;
+  min-width: 0;
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  margin-inline: auto;
+}
+
+.cream {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.5rem 4rem;
+  padding-block: 5.5rem;
+}
+
+.pair > div {
+  flex: 1 1 26rem;
+  min-width: 0;
+}
+
+.cream h2 {
+  margin: 0 0 0.875rem;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.sub {
+  max-width: 28rem;
+  margin: 0;
+  color: var(--cream-muted);
+  font-size: 1.1875rem;
+}
+
+/* The quack on the left, its answer on the right, as in a chat; on its own line on a narrow screen. */
+.chat {
+  display: flex;
+  flex: 0 1 25rem;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin: 0 0 0 auto;
+}
+
+.bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-width: 25rem;
+  margin: 0;
+  padding: 1.125rem 1.375rem;
+}
+
+.bubble.from {
+  align-self: flex-start;
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 1.5rem 1.5rem 1.5rem 0.375rem;
+}
+
+.bubble.to {
+  align-self: flex-end;
+  background: var(--accent);
+  color: var(--bg);
+  border-radius: 1.5rem 1.5rem 0.375rem 1.5rem;
+}
+
+.who {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.from .who {
+  color: var(--muted);
+}
+
+.said {
+  font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.chapters .wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 7rem;
+  padding-block: 6rem;
+}
+
+.chapter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem 4rem;
+}
+
+.chapter.flip {
+  flex-direction: row-reverse;
+}
+
+.words {
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+
+.number {
+  margin: 0 0 0.5rem;
+  font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(4rem, 9vw, 6.5rem);
+  line-height: 1;
+  color: var(--accent);
+}
+
+.chapter h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.25rem, 4.5vw, 3rem);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.words p:last-child {
+  max-width: 29rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1875rem;
+}
+
+/* The app's own screens (screens/, from the app's screenshot mode), in a plain phone frame. */
+.phone {
+  flex: 0 1 18rem;
+  min-width: 0;
+  aspect-ratio: 603 / 1311;
+  overflow: hidden;
+  background: var(--frame);
+  border: 9px solid var(--frame);
+  border-radius: 2.875rem;
+  box-shadow: 0 0 0 1px #2f6a55;
+}
+
+.phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.promises {
+  border-top: 1px solid var(--line);
+}
+
+.promises ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  gap: 3rem 4rem;
+  margin: 0;
+  padding: 6rem 0;
+  list-style: none;
+  counter-reset: promise;
+}
+
+.promises li {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  align-content: start;
+  column-gap: 1.5rem;
+  counter-increment: promise;
+}
+
+.promises li::before {
+  content: counter(promise);
+  grid-row: span 2;
+  font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.promises h3 {
+  margin: 0 0 0.375rem;
+  font-size: 1.625rem;
+}
+
+.promises p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* For screen readers only. */
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.get {
+  background: var(--deep);
+  border-top: 1px solid var(--line);
+}
+
+.get-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  padding-block: 5.5rem;
+  text-align: center;
+}
+
+.get h2 {
+  margin: 0;
+  font-size: clamp(2.75rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.get .badges {
+  justify-content: center;
+}
+
+.get .note {
+  margin: 0;
+}
+
+.home footer {
+  width: calc(100% - 3rem);
+  max-width: 71rem;
+  padding-inline: 0;
+}
+
+/* On a phone: each step's words above its screen, the duck smaller. */
+@media (max-width: 48rem) {
+  .badges {
+    --badge: 3rem;
+  }
+
+  .hero-text {
+    padding-bottom: 1rem;
+  }
+
+  .duck {
+    max-width: 24rem;
+  }
+
+  .chapters .wrap {
+    gap: 4.5rem;
+    padding-block: 4rem;
+  }
+
+  .chapter,
+  .chapter.flip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .words {
+    flex: none;
+  }
+
+  .phone {
+    flex: none;
+    width: min(17rem, 80%);
+  }
+
+  .promises li {
+    grid-template-columns: 3rem 1fr;
+    column-gap: 1rem;
+  }
+
+  .promises li::before {
+    font-size: 2.75rem;
+  }
+}
+
+/* Text pages: privacy/, terms/ and child-safety/. */
 .doc {
   padding-top: 3rem;
 }
