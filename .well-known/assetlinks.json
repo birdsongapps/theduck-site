@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.birdsongapps.duck",
+      "sha256_cert_fingerprints": [
+        "42:98:A5:D2:FB:BA:37:59:48:5A:7A:92:29:B3:F8:83:A9:AB:BA:97:BE:7B:10:B4:3E:81:A7:F0:43:DC:30:8A"
+      ]
+    }
+  }
+]

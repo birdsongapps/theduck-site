@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["85A6S68FU7.com.earlybirdapplications.WhereTheDuckAreYou"],
+        "components": [{ "/": "/i" }, { "/": "/i/*" }]
+      }
+    ]
+  }
+}
